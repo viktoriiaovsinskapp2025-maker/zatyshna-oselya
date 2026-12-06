@@ -59,6 +59,8 @@
       imageFrame.className = 'overflow-hidden';
       const image = document.createElement('img');
       image.className = 'h-56 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110';
+      image.width = 720;
+      image.height = 427;
       image.src = room.image;
       image.alt = room.name;
       image.loading = 'lazy';
@@ -443,6 +445,8 @@
         link.className = 'block overflow-hidden';
         const image = document.createElement('img');
         image.className = 'h-64 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110';
+        image.width = 720;
+        image.height = 427;
         image.src = room.image;
         image.alt = room.name;
         image.loading = 'lazy';
@@ -531,6 +535,8 @@
       imageFrame.className = 'overflow-hidden';
       const image = document.createElement('img');
       image.className = 'h-56 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110';
+      image.width = 720;
+      image.height = 427;
       image.src = service.image;
       image.alt = service.name;
       image.loading = 'lazy';

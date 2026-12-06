@@ -54,6 +54,8 @@ footer nav a {
 
 body {
   overflow-x: hidden;
+  line-height: 1.5;
+  transition: line-height 150ms ease;
 }
 
 .dark [class~="text-terracotta-500"],

@@ -29,13 +29,14 @@
         } } }
       };
     </script>
-    <link rel="stylesheet" href="css/accessibility.css">
+    <link rel="stylesheet" href="css/accessibility.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/accessibility.css"></noscript>
   </head>
   <body id="top" class="min-h-screen bg-sand-50 text-espresso transition-colors dark:bg-dark-bg dark:text-dark-text">
     <a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-terracotta-500 focus:px-4 focus:py-2 focus:text-white" href="#main-content">Перейти до основного вмісту</a>
     <header class="sticky top-0 z-40 border-b border-espresso/10 bg-sand-50/90 backdrop-blur-md dark:border-dark-text/10 dark:bg-dark-bg/90">
       <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <a class="flex items-center gap-3 text-xl font-semibold tracking-wide" href="index.html" aria-label="Затишна оселя — головна сторінка"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span>Затишна оселя</span></a>
+        <a class="flex items-center gap-3 text-xl font-semibold tracking-wide" href="index.html" aria-label="Затишна оселя — головна сторінка"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" width="128" height="128" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span>Затишна оселя</span></a>
         <nav class="hidden items-center gap-6 md:flex" aria-label="Головна навігація">
           <ul class="flex items-center gap-6">
             <li><a class="transition-colors hover:text-terracotta-600 dark:hover:text-terracotta-500" href="index.html">Головна</a></li>
@@ -100,13 +101,13 @@
         </section>
         <h2 class="mt-8 text-2xl font-semibold sm:text-3xl">Номери, доступні для бронювання</h2>
         <p id="rooms-results-count" class="mt-6 text-sm opacity-75" aria-live="polite"></p>
-        <div id="all-rooms-grid" class="mt-4 grid gap-6 md:grid-cols-2"></div>
+        <div id="all-rooms-grid" class="mt-4 min-h-[420px] grid gap-6 md:grid-cols-2"></div>
       </section>
     </main>
     <footer class="border-t border-espresso/10 bg-sand-100 dark:border-dark-text/10 dark:bg-dark-card">
       <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 text-sm sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
-          <a class="inline-flex items-center gap-3 font-semibold" href="index.html"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span class="text-lg">Затишна оселя</span></a>
+          <a class="inline-flex items-center gap-3 font-semibold" href="index.html"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" width="128" height="128" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span class="text-lg">Затишна оселя</span></a>
           <p class="mt-4 leading-relaxed opacity-75">Заміський бутік-готель для тихого відпочинку серед карпатських смерек.</p>
         </div>
         <div>

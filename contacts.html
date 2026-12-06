@@ -24,13 +24,14 @@
         terracotta: { 500: '#963F24', 600: '#8D3A20' }
       } } } };
     </script>
-    <link rel="stylesheet" href="css/accessibility.css">
+    <link rel="stylesheet" href="css/accessibility.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/accessibility.css"></noscript>
   </head>
   <body id="top" class="min-h-screen bg-sand-50 text-espresso transition-colors dark:bg-dark-bg dark:text-dark-text">
     <a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-terracotta-500 focus:px-4 focus:py-2 focus:text-white" href="#main-content">Перейти до основного вмісту</a>
     <header class="sticky top-0 z-40 border-b border-espresso/10 bg-sand-50/90 backdrop-blur-md dark:border-dark-text/10 dark:bg-dark-bg/90">
       <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <a class="flex items-center gap-3 text-xl font-semibold tracking-wide" href="index.html"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span>Затишна оселя</span></a>
+        <a class="flex items-center gap-3 text-xl font-semibold tracking-wide" href="index.html"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" width="128" height="128" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span>Затишна оселя</span></a>
         <nav class="hidden items-center gap-6 md:flex" aria-label="Головна навігація">
           <ul class="flex items-center gap-6">
             <li><a class="hover:text-terracotta-600" href="index.html">Головна</a></li><li><a class="hover:text-terracotta-600" href="rooms.html">Номери</a></li>
@@ -75,7 +76,7 @@
               <p>Територія розташована біля лісових схилів Славського. Тут є панорамні номери, приватні котеджі, зона відпочинку з чаном і кухня з локальними карпатськими стравами.</p>
             </div>
           </div>
-          <figure><img class="h-80 w-full rounded-3xl object-cover shadow-xl sm:h-[420px]" src="assets/img/about-territory.webp" alt="Територія бутик-готелю «Затишна оселя»" loading="lazy" decoding="async"></figure>
+          <figure><img class="h-80 w-full rounded-3xl object-cover shadow-xl sm:h-[420px]" src="assets/img/about-territory.webp" alt="Територія бутик-готелю «Затишна оселя»" width="720" height="402" loading="lazy" decoding="async"></figure>
         </div>
       </section>
       <section id="territory-gallery" class="bg-sand-100 py-14 dark:bg-dark-card" aria-labelledby="territory-gallery-title">
@@ -85,19 +86,19 @@
           <p class="mt-3 max-w-2xl text-sm opacity-75">Зазирніть у куточки, де минають найтепліші миті відпочинку.</p>
           <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <a class="group relative block overflow-hidden rounded-2xl" href="assets/img/hero.webp" data-fancybox="territory-gallery" data-caption="Відпочинок серед карпатських смерек">
-              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/hero.webp" alt="Відпочинок серед карпатських смерек" loading="lazy" decoding="async">
+              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/hero.webp" alt="Відпочинок серед карпатських смерек" width="960" height="536" loading="lazy" decoding="async">
               <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-4 pb-4 pt-12 text-sm font-medium text-white opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">Карпатські смереки</span>
             </a>
             <a class="group relative block overflow-hidden rounded-2xl" href="assets/img/about-territory.webp" data-fancybox="territory-gallery" data-caption="Територія комплексу «Затишна оселя»">
-              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/about-territory.webp" alt="Територія комплексу «Затишна оселя»" loading="lazy" decoding="async">
+              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/about-territory.webp" alt="Територія комплексу «Затишна оселя»" width="720" height="402" loading="lazy" decoding="async">
               <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-4 pb-4 pt-12 text-sm font-medium text-white opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">Оселя серед гір</span>
             </a>
             <a class="group relative block overflow-hidden rounded-2xl" href="assets/img/territory-firepit.webp" data-fancybox="territory-gallery" data-caption="Теплі вечори біля вогню">
-              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/territory-firepit.webp" alt="Теплі вечори біля вогню" loading="lazy" decoding="async">
+              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/territory-firepit.webp" alt="Теплі вечори біля вогню" width="720" height="538" loading="lazy" decoding="async">
               <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-4 pb-4 pt-12 text-sm font-medium text-white opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">Вечори біля вогню</span>
             </a>
             <a class="group relative block overflow-hidden rounded-2xl" href="assets/img/territory-terrace.webp" data-fancybox="territory-gallery" data-caption="Тераса для повільних ранків і вечорів">
-              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/territory-terrace.webp" alt="Тераса для повільних ранків і вечорів" loading="lazy" decoding="async">
+              <img class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/territory-terrace.webp" alt="Тераса для повільних ранків і вечорів" width="720" height="538" loading="lazy" decoding="async">
               <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-4 pb-4 pt-12 text-sm font-medium text-white opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">Тераса для відпочинку</span>
             </a>
           </div>
@@ -164,7 +165,7 @@
     <footer class="border-t border-espresso/10 bg-sand-100 dark:border-dark-text/10 dark:bg-dark-card">
       <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 text-sm sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
-          <a class="inline-flex items-center gap-3 font-semibold" href="index.html"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span class="text-lg">Затишна оселя</span></a>
+          <a class="inline-flex items-center gap-3 font-semibold" href="index.html"><img src="assets/img/logo.webp" alt="Логотип Затишна оселя" width="128" height="128" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span class="text-lg">Затишна оселя</span></a>
           <p class="mt-4 leading-relaxed opacity-75">Заміський бутік-готель для тихого відпочинку серед карпатських смерек.</p>
         </div>
         <div>
