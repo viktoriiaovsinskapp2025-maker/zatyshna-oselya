@@ -69,7 +69,7 @@
       content.className = 'flex h-full flex-col p-5';
 
       const categoryBadge = document.createElement('span');
-      categoryBadge.className = 'mb-3 inline-flex w-fit rounded-full bg-terracotta-500/10 px-3 py-1 text-xs font-semibold text-terracotta-600 dark:text-terracotta-500';
+      categoryBadge.className = 'category-badge mb-3 inline-flex w-fit rounded-full bg-terracotta-600 px-3 py-1 text-xs font-semibold text-white dark:bg-terracotta-500 dark:text-dark-bg';
       categoryBadge.textContent = room.categoryLabel;
 
       const title = document.createElement('h3');
@@ -454,7 +454,7 @@
         const badges = document.createElement('div');
         badges.className = 'mb-3 flex flex-wrap gap-2';
         const categoryBadge = document.createElement('span');
-        categoryBadge.className = 'inline-flex w-fit rounded-full bg-terracotta-500/10 px-3 py-1 text-xs font-semibold text-terracotta-600 dark:text-terracotta-500';
+        categoryBadge.className = 'category-badge inline-flex w-fit rounded-full bg-terracotta-600 px-3 py-1 text-xs font-semibold text-white dark:bg-terracotta-500 dark:text-dark-bg';
         categoryBadge.textContent = room.categoryLabel;
         badges.append(categoryBadge);
         const title = document.createElement('h3');

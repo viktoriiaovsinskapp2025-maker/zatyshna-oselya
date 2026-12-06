@@ -16,6 +16,35 @@ summary {
   min-width: 44px;
 }
 
+.swiper-pagination-bullet {
+  background: transparent !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px !important;
+  opacity: 1 !important;
+}
+
+.swiper-pagination-bullet::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: rgba(154, 62, 34, 0.35);
+  transition: all 0.2s ease;
+}
+
+.swiper-pagination-bullet-active::after {
+  width: 22px;
+  background-color: #9a3e22;
+}
+
+.dark .category-badge {
+  background-color: #D47A51 !important;
+}
+
 header nav a,
 footer nav a {
   display: inline-flex;
