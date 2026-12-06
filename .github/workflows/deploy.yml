@@ -1,0 +1,38 @@
+name: CI/CD — Перевірка та деплой на Vercel
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Завантаження репозиторію
+        uses: actions/checkout@v4
+
+      - name: Налаштування Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Перевірка валідності data/data.json
+        run: python3 -m json.tool data/data.json > /dev/null
+
+      - name: Перевірка HTML5-розмітки (HTMLHint)
+        run: npx --yes htmlhint index.html rooms.html services.html contacts.html
+
+      - name: Перевірка синтаксису JavaScript
+        run: |
+          node --check js/main.js
+          node --check js/calculator.js
+
+      - name: Деплой продакшн-версії на Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'

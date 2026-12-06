@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Затишна оселя — заміський бутік-готель для спокійного відпочинку серед природи.">
+    <meta name="theme-color" content="#FAF6F0">
+    <meta property="og:title" content="Затишна оселя — заміський бутік-готель">
+    <meta property="og:description" content="Відпочиньте від міського ритму в затишку заміського бутік-готелю «Затишна оселя».">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/img/og-image.jpg">
+    <title>Затишна оселя — заміський бутік-готель</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+    <style>
+      .reviews-navigation .swiper-button-prev,
+      .reviews-navigation .swiper-button-next {
+        position: static;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0;
+        border: 1px solid rgb(38 24 17 / 15%);
+        border-radius: 9999px;
+        background: white;
+        color: #963F24;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%);
+        transition: background-color 200ms, color 200ms;
+      }
+      .reviews-navigation .swiper-button-prev:hover,
+      .reviews-navigation .swiper-button-next:hover {
+        background: #963F24;
+        color: white;
+      }
+      .reviews-navigation .swiper-button-prev::after,
+      .reviews-navigation .swiper-button-next::after {
+        display: none;
+      }
+      .dark .reviews-navigation .swiper-button-prev,
+      .dark .reviews-navigation .swiper-button-next {
+        border-color: rgb(247 236 225 / 15%);
+        background: #261D18;
+        color: #D47A51;
+      }
+      .dark .reviews-navigation .swiper-button-prev:hover,
+      .dark .reviews-navigation .swiper-button-next:hover {
+        background: #963F24;
+        color: white;
+      }
+      .reviews-slider {
+        padding-bottom: 2.5rem;
+      }
+      .reviews-slider .swiper-pagination {
+        bottom: 0;
+      }
+      .reviews-slider .swiper-pagination-bullet {
+        width: .65rem;
+        height: .45rem;
+        border-radius: 9999px;
+        background: #E8CEB0;
+        opacity: .65;
+        transition: width 200ms, background-color 200ms, opacity 200ms;
+      }
+      .reviews-slider .swiper-pagination-bullet-active {
+        width: 1.6rem;
+        background: #963F24;
+        opacity: 1;
+      }
+    </style>
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem('theme');
+        const useDarkTheme = savedTheme === 'dark';
+        document.documentElement.classList.toggle('dark', useDarkTheme);
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              sand: {
+                50: '#F5E6D3',   // насичений теплий бежевий фон сторінки
+                100: '#E8CEB0'   // виразний пісочно-карамельний для шапки, футера та карток
+              },
+              espresso: '#261811',
+              'dark-bg': '#140F0C',
+              'dark-card': '#261D18',
+              'dark-elevated': '#332720',
+              'dark-text': '#F7ECE1',
+              terracotta: {
+                500: '#963F24',
+                600: '#8D3A20'
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="css/accessibility.css">
+  </head>
+  <body id="top" class="min-h-screen bg-sand-50 text-espresso transition-colors dark:bg-dark-bg dark:text-dark-text">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-terracotta-500 focus:px-4 focus:py-2 focus:text-white" href="#main-content">Перейти до основного вмісту</a>
+    <header class="sticky top-0 z-40 border-b border-espresso/10 bg-sand-50/90 backdrop-blur-md dark:border-dark-text/10 dark:bg-dark-bg/90">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a class="flex items-center gap-3 text-xl font-semibold tracking-wide text-espresso dark:text-dark-text" href="index.html" aria-label="Затишна оселя — головна сторінка">
+          <img src="assets/img/logo.png" alt="Логотип Затишна оселя" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15">
+          <span>Затишна оселя</span>
+        </a>
+
+        <nav class="hidden items-center gap-6 md:flex" aria-label="Головна навігація">
+          <ul class="flex items-center gap-6">
+            <li><a class="transition-colors hover:text-terracotta-600 dark:hover:text-terracotta-500" href="index.html" aria-current="page">Головна</a></li>
+            <li><a class="transition-colors hover:text-terracotta-600 dark:hover:text-terracotta-500" href="rooms.html">Номери</a></li>
+            <li><a class="transition-colors hover:text-terracotta-600 dark:hover:text-terracotta-500" href="services.html">Послуги</a></li>
+            <li><a class="transition-colors hover:text-terracotta-600 dark:hover:text-terracotta-500" href="contacts.html">Про нас і контакти</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button
+            class="rounded-full p-2 text-espresso transition-colors hover:bg-sand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-500 dark:text-dark-text dark:hover:bg-dark-card"
+            type="button"
+            data-theme-toggle
+            aria-label="Перемкнути тему"
+            aria-pressed="false">
+            <svg class="h-5 w-5 dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="hidden h-5 w-5 dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
+            </svg>
+          </button>
+
+          <details class="group relative md:hidden">
+            <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md text-espresso hover:bg-sand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-500 dark:text-dark-text dark:hover:bg-dark-card" aria-label="Відкрити меню">
+              <svg class="h-6 w-6 group-open:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+              <svg class="hidden h-6 w-6 group-open:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"></path>
+              </svg>
+            </summary>
+            <nav class="absolute right-0 top-full z-20 mt-2 flex min-w-48 flex-col gap-1 rounded-lg bg-sand-100 p-2 shadow-lg dark:bg-dark-card" aria-label="Мобільна навігація">
+              <ul class="flex flex-col gap-1">
+                <li><a class="rounded px-3 py-2 hover:bg-sand-50 dark:hover:bg-dark-bg" href="index.html" aria-current="page">Головна</a></li>
+                <li><a class="rounded px-3 py-2 hover:bg-sand-50 dark:hover:bg-dark-bg" href="rooms.html">Номери</a></li>
+                <li><a class="rounded px-3 py-2 hover:bg-sand-50 dark:hover:bg-dark-bg" href="services.html">Послуги</a></li>
+                <li><a class="rounded px-3 py-2 hover:bg-sand-50 dark:hover:bg-dark-bg" href="contacts.html">Про нас і контакти</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="hero" class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24 lg:px-8" aria-labelledby="hero-title">
+        <div>
+          <p class="mb-4 font-medium uppercase tracking-[0.18em] text-terracotta-600 dark:text-terracotta-500">Заміський бутік-готель · Славське</p>
+          <h1 id="hero-title" class="text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl" aria-label="Відпочинок у серці Карпат, де час сповільнюється">Відпочинок<span id="hero-typewriter"></span></h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed opacity-80">Відкрийте для себе затишок гір, турботу в деталях і спокійний відпочинок у «Затишній оселі» — серед карпатських краєвидів Славського.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a class="inline-flex items-center justify-center rounded-lg bg-terracotta-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-terracotta-600" href="#calculator-section">Розрахувати вартість</a>
+            <a class="inline-flex items-center justify-center rounded-lg border border-espresso/20 px-6 py-3 font-semibold transition-colors hover:bg-sand-100 dark:border-dark-text/20 dark:hover:bg-dark-card" href="rooms.html">Переглянути номери</a>
+          </div>
+        </div>
+        <div class="relative">
+          <img class="h-72 w-full rounded-3xl object-cover shadow-xl sm:h-96" src="assets/img/hero.jpg" alt="Затишний відпочинок у горах Карпат" fetchpriority="high" decoding="async">
+          <div class="absolute -bottom-5 left-4 rounded-2xl bg-sand-100 px-5 py-3 shadow-lg dark:bg-dark-card sm:left-8">
+            <p class="text-lg font-semibold text-terracotta-600 dark:text-terracotta-500">★ 4.9/5</p>
+            <p class="text-sm opacity-80">Рейтинг гостей</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="bg-sand-50 py-16 dark:bg-dark-bg" aria-labelledby="features-title">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto mb-10 max-w-2xl text-center">
+            <h2 id="features-title" class="text-3xl font-semibold sm:text-4xl">Відпочинок із турботою про кожну деталь</h2>
+            <p class="mt-4 opacity-80">Усе, щоб відчути Карпати у власному ритмі.</p>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <article class="rounded-2xl bg-sand-100 p-6 dark:bg-dark-card">
+              <svg class="h-9 w-9 text-terracotta-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 14c-1.5-2 1-3 0-5m5 5c-1.5-2 1-3 0-5m5 5c-1.5-2 1-3 0-5M4 17h16l-1 4H5l-1-4Z"></path>
+              </svg>
+              <h3 class="mt-4 text-xl font-semibold">Карпатські чани на дровах</h3>
+              <p class="mt-2 text-sm leading-relaxed opacity-80">Теплий чан просто неба — для відпочинку після дня в горах.</p>
+              <p class="mt-2 text-xs opacity-70">Сеанс — 90 хвилин, запис на зручний час.</p>
+            </article>
+            <article class="rounded-2xl bg-sand-100 p-6 dark:bg-dark-card">
+              <svg class="h-9 w-9 text-terracotta-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m3 19 6-8 4 5 3-4 5 7H3Zm0 0V5l6 6m14 8V8l-7 8"></path>
+              </svg>
+              <h3 class="mt-4 text-xl font-semibold">Панорамні краєвиди</h3>
+              <p class="mt-2 text-sm leading-relaxed opacity-80">Насолоджуйтеся гірськими схилами та свіжим повітрям Карпат.</p>
+              <p class="mt-2 text-xs opacity-70">Природа поруч у будь-яку пору року.</p>
+            </article>
+            <article class="rounded-2xl bg-sand-100 p-6 dark:bg-dark-card">
+              <svg class="h-9 w-9 text-terracotta-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M6 4v6m12-6v6M5 11h14v9H5v-9Zm3 4h3m2 0h3"></path>
+              </svg>
+              <h3 class="mt-4 text-xl font-semibold">Автентична кухня</h3>
+              <p class="mt-2 text-sm leading-relaxed opacity-80">Смакуйте локальні продукти та страви, натхненні Карпатами.</p>
+              <p class="mt-2 text-xs opacity-70">Сніданки зі свіжих місцевих продуктів.</p>
+            </article>
+            <article class="rounded-2xl bg-sand-100 p-6 dark:bg-dark-card">
+              <svg class="h-9 w-9 text-terracotta-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"></path>
+                <path stroke-linecap="round" d="M9 12h.01M15 12h.01"></path>
+              </svg>
+              <h3 class="mt-4 text-xl font-semibold">Pet-friendly простір</h3>
+              <p class="mt-2 text-sm leading-relaxed opacity-80">Приїжджайте відпочивати разом із чотирилапими друзями.</p>
+              <p class="mt-2 text-xs opacity-70">Повідомте про улюбленця під час бронювання.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="rooms-preview" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="rooms-title">
+        <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-medium uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Оберіть свій простір</p>
+            <h2 id="rooms-title" class="mt-2 text-3xl font-semibold sm:text-4xl">Наші номери та котеджі</h2>
+            <p class="mt-2 text-sm opacity-75">Перегляньте фото, зручності та вартість кожного простору.</p>
+          </div>
+          <a class="font-semibold text-terracotta-600 hover:text-terracotta-500 dark:text-terracotta-500" href="rooms.html">Усі номери <span aria-hidden="true">→</span></a>
+        </div>
+        <div id="featured-rooms" class="grid gap-6 md:grid-cols-3"></div>
+      </section>
+
+      <section id="calculator-section" class="bg-sand-100 py-16 dark:bg-dark-card" aria-labelledby="calculator-title">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-6xl">
+            <h2 id="calculator-title" class="text-3xl font-semibold sm:text-4xl">Калькулятор вартості проживання</h2>
+            <p class="mt-3 max-w-2xl text-sm opacity-75 sm:text-base">Оберіть номер, дати та послуги — вартість оновиться автоматично. За проживання від 5 ночей діє знижка 10%.</p>
+            <div id="calculator-container" class="mx-auto mt-8 max-w-6xl rounded-2xl border border-espresso/10 bg-white p-6 shadow-xl dark:bg-dark-card dark:border-[#4A382E] dark:shadow-2xl lg:p-8">
+              <div id="calculator-form" class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                <div class="space-y-7 lg:col-span-2">
+                  <section aria-labelledby="room-step-title">
+                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Крок 1</p>
+                    <h3 id="room-step-title" class="mt-1 text-lg font-semibold">Оберіть номер</h3>
+                    <p class="mt-1 text-sm opacity-70">Ціни вказані за одну ніч; місткість номера враховується автоматично. Сніданок від шефа вже входить у базову вартість кожного номера.</p>
+                    <label class="mt-3 block text-sm font-medium" for="room-select">
+                      Категорія номера
+                      <span class="relative mt-2 block">
+                        <select id="room-select" name="room" required class="w-full appearance-none rounded-lg border border-espresso/20 bg-sand-50/30 p-3 pr-10 text-espresso focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark]">
+                          <option value="">Завантаження номерів…</option>
+                        </select>
+                        <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 opacity-70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                    </label>
+                  </section>
+
+                  <section aria-labelledby="dates-step-title">
+                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Крок 2</p>
+                    <h3 id="dates-step-title" class="mt-1 text-lg font-semibold">Дати та тривалість</h3>
+                    <p class="mt-1 text-sm opacity-70">Заїзд з 14:00, виїзд до 12:00.</p>
+                    <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <label class="block text-sm font-medium" for="check-in">
+                        Дата заїзду
+                        <input id="check-in" name="checkIn" type="date" required class="mt-2 w-full rounded-lg border border-espresso/20 bg-sand-50/30 p-3 text-espresso focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark]">
+                      </label>
+                      <label class="block text-sm font-medium" for="nights">
+                        Кількість ночей
+                        <input id="nights" name="nights" type="number" min="1" max="30" step="1" value="2" required aria-describedby="nights-hint" class="mt-2 w-full rounded-lg border border-espresso/20 bg-sand-50/30 p-3 text-espresso focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark]">
+                        <span id="nights-hint" class="mt-1 block text-xs opacity-70" aria-live="polite">Від 1 до 30 ночей.</span>
+                      </label>
+                    </div>
+                  </section>
+
+                  <section aria-labelledby="guests-step-title">
+                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Крок 3</p>
+                    <h3 id="guests-step-title" class="mt-1 text-lg font-semibold">Гості</h3>
+                    <div class="mt-3 grid max-w-md grid-cols-2 gap-4">
+                      <label class="block text-sm font-medium" for="adults">
+                        Дорослі
+                        <select id="adults" name="adults" required class="mt-2 w-full rounded-lg border border-espresso/20 bg-sand-50/30 p-3 text-center text-espresso accent-terracotta-500 focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark]">
+                          <option value="1">1</option>
+                          <option value="2" selected>2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                        </select>
+                      </label>
+                      <label class="block text-sm font-medium" for="children">
+                        Діти
+                        <select id="children" name="children" required class="mt-2 w-full rounded-lg border border-espresso/20 bg-sand-50/30 p-3 text-center text-espresso accent-terracotta-500 focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark]">
+                          <option value="0" selected>0</option>
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div id="guest-warning" class="mt-4 hidden flex items-center justify-between gap-4 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm text-orange-800 dark:border-orange-900 dark:bg-orange-950/20 dark:text-orange-200" role="status">
+                      <p id="guest-warning-text"></p>
+                      <button id="room-suggestion" type="button" class="shrink-0 rounded px-2 py-1 font-semibold text-terracotta-700 underline decoration-terracotta-500/50 underline-offset-2 hover:text-terracotta-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-500 dark:text-terracotta-400">
+                        Змінити номер
+                      </button>
+                    </div>
+                  </section>
+
+                  <section aria-labelledby="services-title">
+                    <h3 id="services-title" class="text-lg font-semibold">Крок 4 · Додаткові послуги</h3>
+                    <p class="mt-1 text-sm opacity-70">Обирайте лише те, що хочете додати до свого відпочинку.</p>
+                    <p class="mt-1 text-sm opacity-70">Точний час відвідування чану, квадроциклів чи вечері адміністратор узгодить із вами під час дзвінка-підтвердження за 15 хв після бронювання</p>
+                    <div id="services-list" class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+                      <p class="text-sm opacity-70">Завантаження послуг…</p>
+                    </div>
+                  </section>
+                </div>
+
+                <aside class="flex h-fit flex-col justify-between rounded-xl border border-espresso/10 bg-sand-50 p-6 dark:bg-dark-elevated dark:border-[#594438]" aria-labelledby="summary-title">
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Ваш чек</p>
+                    <h3 id="summary-title" class="mt-1 text-2xl font-bold">Ваш розрахунок</h3>
+                    <p class="mt-2 text-sm opacity-70">Підсумок змінюється разом із вашим вибором.</p>
+                    <p class="mt-2 text-sm font-medium text-terracotta-600 dark:text-terracotta-500">Сніданок від шефа вже входить у базову вартість кожного номера.</p>
+                    <p id="stay-period" class="mt-3 text-sm font-medium opacity-80" aria-live="polite"></p>
+                    <dl id="price-breakdown" class="mt-6 space-y-4 text-sm" aria-live="polite">
+                      <div class="flex justify-between gap-4"><dt>Проживання</dt><dd id="accommodation-total" class="font-medium">—</dd></div>
+                      <div class="flex justify-between gap-4"><dt>Гості</dt><dd id="guest-total" class="font-medium">—</dd></div>
+                      <div class="flex justify-between gap-4"><dt>Послуги</dt><dd id="services-total" class="font-medium">—</dd></div>
+                      <div id="discount-row" class="hidden justify-between gap-4 font-medium text-emerald-700 dark:text-emerald-400"><dt>Знижка 10%</dt><dd id="discount-total">—</dd></div>
+                      <div class="flex flex-col gap-1 border-t border-dashed border-espresso/30 pt-5 dark:border-dark-text/30">
+                        <dt class="text-sm font-semibold">Разом до сплати</dt>
+                        <dd id="final-total" class="text-2xl font-extrabold text-terracotta-600 dark:text-terracotta-500">—</dd>
+                      </div>
+                      <div class="flex justify-between gap-4 font-medium"><dt>Передоплата для бронювання (30%)</dt><dd id="booking-deposit-total">—</dd></div>
+                      <div class="flex justify-between gap-4"><dt>Залишок при заселенні (70%)</dt><dd id="booking-balance-total">—</dd></div>
+                    </dl>
+                    <p class="mt-4 text-xs leading-relaxed opacity-75">Бронь фіксується після внесення 30% передоплати за реквізитами IBAN або карткою, які менеджер надішле в месенджер після дзвінка</p>
+                    <p id="calculator-error" class="mt-4 hidden text-sm text-red-800 dark:text-red-200" role="status" aria-live="polite"></p>
+                    <p id="booking-capacity-hint" class="mt-4 hidden rounded-lg bg-orange-50 p-3 text-sm text-orange-800 dark:bg-orange-950/20 dark:text-orange-200" role="status"></p>
+                    <p id="availability-status" class="mt-4 hidden rounded-lg bg-sand-100 p-3 text-sm leading-relaxed text-espresso dark:bg-dark-card dark:text-dark-text" role="status" aria-live="polite"></p>
+                  </div>
+                  <div class="mt-7">
+                    <button id="booking-toggle" type="button" aria-expanded="false" aria-controls="booking-panel" class="w-full rounded-xl bg-terracotta-500 py-4 font-semibold text-white shadow-md shadow-terracotta-500/10 transition hover:bg-terracotta-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus:ring-offset-dark-bg">
+                      Забронювати номер
+                    </button>
+                    <p class="mt-3 text-center text-xs opacity-70">Заявка збережеться у цьому браузері; це ще не є підтвердженим бронюванням.</p>
+                  </div>
+                </aside>
+              </div>
+
+              <section id="booking-panel" class="mt-8 hidden rounded-2xl border border-espresso/10 bg-sand-50/50 p-6 dark:border-dark-text/10 dark:bg-dark-bg/30" aria-labelledby="booking-title">
+                <h3 id="booking-title" class="text-2xl font-semibold">Дані для бронювання</h3>
+                <form id="booking-form" class="mt-5 grid gap-5 sm:grid-cols-2" novalidate>
+                  <div>
+                    <label class="block font-medium" for="guest-name">Ім’я
+                      <input id="guest-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="guest-name-error" placeholder="Наприклад: Олена Коваленко" class="mt-2 w-full rounded-lg border border-espresso/20 bg-white px-4 py-3 text-espresso placeholder:text-espresso/40 focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark] dark:placeholder:text-dark-text/40">
+                    </label>
+                    <p id="guest-name-error" class="mt-1 hidden text-sm text-red-600" role="status" aria-live="polite"></p>
+                  </div>
+                  <div>
+                    <label class="block font-medium" for="guest-phone">Телефон
+                      <input id="guest-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+380 (XX) XXX-XX-XX" aria-describedby="phone-hint guest-phone-error" class="mt-2 w-full rounded-lg border border-espresso/20 bg-white px-4 py-3 text-espresso placeholder:text-espresso/40 focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark] dark:placeholder:text-dark-text/40">
+                    </label>
+                    <p id="phone-hint" class="mt-1 text-sm opacity-70">Введіть український номер — форматування застосовується автоматично.</p>
+                    <p id="guest-phone-error" class="mt-1 hidden text-sm text-red-600" role="status" aria-live="polite"></p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block font-medium" for="guest-email">Email
+                      <input id="guest-email" name="email" type="email" autocomplete="email" required placeholder="olena@example.com" aria-describedby="guest-email-error" class="mt-2 w-full rounded-lg border border-espresso/20 bg-white px-4 py-3 text-espresso placeholder:text-espresso/40 focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark] dark:placeholder:text-dark-text/40">
+                    </label>
+                    <p id="guest-email-error" class="mt-1 hidden text-sm text-red-600" role="status" aria-live="polite"></p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block font-medium" for="guest-comment">Коментар
+                      <textarea id="guest-comment" name="comment" rows="3" placeholder="Ваші побажання: дитяче ліжечко, пізній заїзд, улюбленець 🐾..." class="mt-2 w-full rounded-lg border border-espresso/20 bg-white px-4 py-3 text-espresso placeholder:text-espresso/40 focus:border-terracotta-500 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 dark:bg-dark-elevated dark:border-[#5C463A] dark:text-dark-text dark:[color-scheme:dark] dark:placeholder:text-dark-text/40"></textarea>
+                    </label>
+                    <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Швидке додавання емодзі">
+                      <button type="button" data-emoji="🏔️" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати гори">🏔️</button>
+                      <button type="button" data-emoji="🌲" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати ялинку">🌲</button>
+                      <button type="button" data-emoji="🔥" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати вогонь">🔥</button>
+                      <button type="button" data-emoji="🛁" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати ванну">🛁</button>
+                      <button type="button" data-emoji="🐾" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати лапки">🐾</button>
+                      <button type="button" data-emoji="🥂" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати келихи">🥂</button>
+                      <button type="button" data-emoji="✨" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати сяйво">✨</button>
+                      <button type="button" data-emoji="❤️" class="rounded-lg border border-espresso/15 p-3 hover:bg-sand-100 dark:border-dark-text/15 dark:hover:bg-dark-card" aria-label="Додати серце">❤️</button>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
+                    <button type="submit" class="rounded-lg bg-terracotta-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-terracotta-600">Підтвердити бронювання</button>
+                    <button id="booking-cancel" type="button" class="rounded-lg border border-espresso/20 px-6 py-3 font-semibold transition-colors hover:bg-sand-100 dark:border-dark-text/20 dark:hover:bg-dark-card">Скасувати</button>
+                  </div>
+                </form>
+              </section>
+              <div id="booking-confirmation" class="mt-8 hidden rounded-2xl border border-terracotta-500/30 bg-sand-50 p-6 dark:bg-dark-bg/40" role="status" aria-live="polite"></div>
+              <p id="booking-storage-error" class="mt-4 hidden text-sm text-red-800 dark:text-red-200" role="status" aria-live="polite"></p>
+              <section id="saved-bookings" class="mt-8 hidden" aria-labelledby="saved-bookings-title">
+                <h3 id="saved-bookings-title" class="text-2xl font-semibold">Ваші збережені бронювання</h3>
+                <div id="saved-bookings-list" class="mt-4 grid gap-4"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="territory-preview" class="bg-sand-100 py-14 dark:bg-dark-card" aria-labelledby="territory-preview-title">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="font-medium uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Місце для спокою</p>
+              <h2 id="territory-preview-title" class="mt-2 text-3xl font-semibold sm:text-4xl">Атмосфера нашої території</h2>
+              <p class="mt-2 text-sm opacity-75">Природа, теплі вечори та затишні куточки для відпочинку.</p>
+            </div>
+          </div>
+          <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <a class="group relative block overflow-hidden rounded-xl" href="assets/img/hero.jpg" data-fancybox="territory-gallery" data-caption="Відпочинок серед карпатських смерек">
+              <img class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-52" src="assets/img/hero.jpg" alt="Відпочинок серед карпатських смерек" loading="lazy" decoding="async">
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-3 pb-3 pt-8 text-xs font-medium text-white sm:text-sm">Карпатські смереки</span>
+            </a>
+            <a class="group relative block overflow-hidden rounded-xl" href="assets/img/about-territory.jpg" data-fancybox="territory-gallery" data-caption="Територія комплексу «Затишна оселя»">
+              <img class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-52" src="assets/img/about-territory.jpg" alt="Територія комплексу «Затишна оселя»" loading="lazy" decoding="async">
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-3 pb-3 pt-8 text-xs font-medium text-white sm:text-sm">Оселя серед гір</span>
+            </a>
+            <a class="group relative block overflow-hidden rounded-xl" href="assets/img/territory-firepit.jpg" data-fancybox="territory-gallery" data-caption="Теплі вечори біля вогню">
+              <img class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-52" src="assets/img/territory-firepit.jpg" alt="Теплі вечори біля вогню" loading="lazy" decoding="async">
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-3 pb-3 pt-8 text-xs font-medium text-white sm:text-sm">Вечори біля вогню</span>
+            </a>
+            <a class="group relative block overflow-hidden rounded-xl" href="assets/img/territory-terrace.jpg" data-fancybox="territory-gallery" data-caption="Тераса для повільних ранків і вечорів">
+              <img class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-52" src="assets/img/territory-terrace.jpg" alt="Тераса для повільних ранків і вечорів" loading="lazy" decoding="async">
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/90 to-transparent px-3 pb-3 pt-8 text-xs font-medium text-white sm:text-sm">Тераса для відпочинку</span>
+            </a>
+          </div>
+          <a class="mt-6 inline-flex font-semibold text-terracotta-600 hover:text-terracotta-500" href="contacts.html#about">Дізнатися більше про комплекс <span class="ml-2" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section id="reviews-section" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="reviews-title">
+        <div class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-medium uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Враження гостей</p>
+            <h2 id="reviews-title" class="mt-2 text-3xl font-semibold sm:text-4xl">Теплі слова про відпочинок</h2>
+            <p class="mt-2 text-sm opacity-75">Щирі враження гостей про відпочинок у Славському.</p>
+          </div>
+          <nav class="reviews-navigation flex gap-3" aria-label="Навігація відгуками">
+            <button class="swiper-button-prev" type="button" aria-label="Попередній відгук"></button>
+            <button class="swiper-button-next" type="button" aria-label="Наступний відгук"></button>
+          </nav>
+        </div>
+        <div class="swiper reviews-slider">
+          <div id="reviews-wrapper" class="swiper-wrapper"></div>
+          <div class="swiper-pagination" aria-label="Пагінація відгуків"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-espresso/10 bg-sand-100 dark:border-dark-text/10 dark:bg-dark-card">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 text-sm sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div>
+          <a class="inline-flex items-center gap-3 font-semibold text-espresso dark:text-dark-text" href="index.html"><img src="assets/img/logo.png" alt="Логотип Затишна оселя" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm border border-espresso/15"><span class="text-lg">Затишна оселя</span></a>
+          <p class="mt-4 leading-relaxed opacity-75">Заміський бутік-готель для тихого відпочинку серед карпатських смерек.</p>
+        </div>
+        <div>
+          <h2 class="font-semibold">Навігація</h2>
+          <nav class="mt-4" aria-label="Навігація у футері">
+            <ul class="flex flex-col gap-3">
+              <li><a class="hover:text-terracotta-600" href="index.html">Головна</a></li><li><a class="hover:text-terracotta-600" href="rooms.html">Номери та котеджі</a></li><li><a class="hover:text-terracotta-600" href="services.html">Послуги та SPA</a></li><li><a class="hover:text-terracotta-600" href="contacts.html">Про нас і контакти</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div>
+          <h2 class="font-semibold">Гостям</h2>
+          <ul class="mt-4 space-y-3 opacity-80">
+            <li><a class="hover:text-terracotta-600" href="index.html#calculator-section">Розрахувати вартість</a></li><li>Заїзд 14:00 / виїзд 12:00</li><li>Pet-friendly: проживання з улюбленцем за попереднім узгодженням</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-semibold">Контакти</h2>
+          <address class="mt-4 space-y-3 not-italic opacity-80">
+            <p>смт Славське, вул. Карпатська, 42</p><p><a href="tel:+380674501289">+380 (67) 450-12-89</a></p><p><a href="mailto:hello@zatyshna-oselya.ua">hello@zatyshna-oselya.ua</a></p><p>Рецепція: 24/7</p>
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-espresso/10 dark:border-dark-text/10">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p>© 2026 Бутік-готель «Затишна оселя»</p><a class="font-medium hover:text-terracotta-600" href="#top">Наверх ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/calculator.js" defer></script>
+    <script src="js/theme.js" defer></script>
+  </body>
+</html>

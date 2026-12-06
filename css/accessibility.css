@@ -1,0 +1,68 @@
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #963F24 !important;
+  outline-offset: 2px;
+}
+
+button,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+summary {
+  min-height: 44px;
+}
+
+button,
+summary {
+  min-width: 44px;
+}
+
+header nav a,
+footer nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.dark [class~="text-terracotta-500"],
+.dark [class~="text-terracotta-600"],
+.dark [class~="dark:text-terracotta-500"],
+.dark [class~="dark:text-terracotta-600"],
+.dark [class~="dark:hover:text-terracotta-500"]:hover,
+.dark [class~="dark:hover:text-terracotta-600"]:hover {
+  color: #D47A51 !important;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+#all-rooms-grid,
+#services-grid,
+#featured-rooms,
+#reviews-wrapper {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  *,
+  *::before,
+  *::after,
+  *:hover,
+  *:focus {
+    transform: none !important;
+  }
+}
