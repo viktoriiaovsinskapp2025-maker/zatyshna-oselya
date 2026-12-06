@@ -11,6 +11,7 @@
     <meta property="og:image" content="assets/img/hero.webp">
     <title>Затишна оселя — заміський бутік-готель</title>
     <link rel="icon" type="image/webp" href="assets/img/logo.webp">
+    <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
@@ -247,8 +248,8 @@
               <div id="calculator-form" class="grid grid-cols-1 gap-8 lg:grid-cols-3">
                 <div class="space-y-7 lg:col-span-2">
                   <section aria-labelledby="room-step-title">
-                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Крок 1</p>
-                    <h3 id="room-step-title" class="mt-1 text-lg font-semibold">Оберіть номер</h3>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-600 dark:text-terracotta-400">Крок 1</p>
+                    <h3 id="room-step-title" class="mt-1 text-lg font-semibold">Оберіть номер або котедж</h3>
                     <p class="mt-1 text-sm opacity-70">Ціни вказані за одну ніч; місткість номера враховується автоматично. Сніданок від шефа вже входить у базову вартість кожного номера.</p>
                     <label class="mt-3 block text-sm font-medium" for="room-select">
                       Категорія номера
@@ -264,8 +265,8 @@
                   </section>
 
                   <section aria-labelledby="dates-step-title">
-                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Крок 2</p>
-                    <h3 id="dates-step-title" class="mt-1 text-lg font-semibold">Дати та тривалість</h3>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-600 dark:text-terracotta-400">Крок 2</p>
+                    <h3 id="dates-step-title" class="mt-1 text-lg font-semibold">Тривалість відпочинку</h3>
                     <p class="mt-1 text-sm opacity-70">Заїзд з 14:00, виїзд до 12:00.</p>
                     <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <label class="block text-sm font-medium" for="check-in">
@@ -281,7 +282,7 @@
                   </section>
 
                   <section aria-labelledby="guests-step-title">
-                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta-600 dark:text-terracotta-500">Крок 3</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-600 dark:text-terracotta-400">Крок 3</p>
                     <h3 id="guests-step-title" class="mt-1 text-lg font-semibold">Гості</h3>
                     <div class="mt-3 grid max-w-md grid-cols-2 gap-4">
                       <label class="block text-sm font-medium" for="adults">
@@ -312,7 +313,8 @@
                   </section>
 
                   <section aria-labelledby="services-title">
-                    <h3 id="services-title" class="text-lg font-semibold">Крок 4 · Додаткові послуги</h3>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-600 dark:text-terracotta-400">Крок 4</p>
+                    <h3 id="services-title" class="mt-1 text-lg font-semibold">Додаткові послуги</h3>
                     <p class="mt-1 text-sm opacity-70">Обирайте лише те, що хочете додати до свого відпочинку.</p>
                     <p class="mt-1 text-sm opacity-70">Точний час відвідування чану, квадроциклів чи вечері адміністратор узгодить із вами під час дзвінка-підтвердження за 15 хв після бронювання</p>
                     <div id="services-list" class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
@@ -452,7 +454,7 @@
           </nav>
         </div>
         <div class="swiper reviews-slider">
-          <div id="reviews-wrapper" class="swiper-wrapper min-h-[420px]"></div>
+          <div id="reviews-wrapper" class="swiper-wrapper"></div>
           <div class="swiper-pagination" aria-label="Пагінація відгуків"></div>
         </div>
       </section>
@@ -491,8 +493,6 @@
         </div>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/calculator.js" defer></script>
     <script src="js/theme.js" defer></script>

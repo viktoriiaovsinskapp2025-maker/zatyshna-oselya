@@ -2,6 +2,7 @@
   const DATA_URL = 'data/data.json';
   const SWIPER_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
   const SWIPER_STYLES_URL = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+  const FANCYBOX_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const currencyFormatter = new Intl.NumberFormat('uk-UA', {
     style: 'currency',
@@ -124,7 +125,7 @@
       slide.className = 'swiper-slide h-auto';
 
       const card = document.createElement('article');
-      card.className = 'h-full rounded-2xl border border-transparent bg-sand-100 p-6 dark:border-[#4A382E] dark:bg-dark-card';
+      card.className = 'rounded-2xl border border-transparent bg-sand-100 p-6 sm:p-8 dark:border-[#4A382E] dark:bg-dark-card';
 
       const rating = document.createElement('p');
       rating.className = 'text-terracotta-600 dark:text-terracotta-500';
@@ -183,6 +184,48 @@
     });
   }
 
+  function enableOnDemandFancybox() {
+    if (window.Fancybox || !document.querySelector('#territory-preview')) return;
+
+    let fancyboxPromise;
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest('a[data-fancybox]');
+      if (!link || window.Fancybox) return;
+
+      event.preventDefault();
+      if (!fancyboxPromise) {
+        fancyboxPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = FANCYBOX_SCRIPT_URL;
+          script.async = true;
+          script.onload = () => {
+            if (window.Fancybox) {
+              resolve(window.Fancybox);
+              return;
+            }
+            reject(new Error('Fancybox завантажився, але його API недоступний.'));
+          };
+          script.onerror = () => reject(new Error('Не вдалося завантажити Fancybox.'));
+          document.head.append(script);
+        }).catch((error) => {
+          fancyboxPromise = undefined;
+          throw error;
+        });
+      }
+
+      fancyboxPromise
+        .then((Fancybox) => {
+          Fancybox.bind('[data-fancybox]', {});
+          link.click();
+        })
+        .catch((error) => {
+          console.error('Помилка відкриття галереї:', error);
+          window.location.assign(link.href);
+        });
+    });
+  }
+
   function getOrCreateControl(container, selector, tagName, className, label) {
     let control = container.querySelector(selector);
     if (!control) {
@@ -198,7 +241,6 @@
   }
 
   async function initializeReviews(container, reviews) {
-    renderReviews(container, reviews);
     let slider = container.closest('.swiper');
 
     if (!slider) {
@@ -238,6 +280,7 @@
       const Swiper = await loadSwiper();
       new Swiper(slider, {
         slidesPerView: 1,
+        autoHeight: true,
         spaceBetween: 24,
         loop: reviews.length > 1,
         autoplay: prefersReducedMotion ? false : {
@@ -265,6 +308,27 @@
       message.textContent = 'Відгуки завантажені, але слайдер тимчасово недоступний.';
       slider.after(message);
     }
+  }
+
+  function initializeReviewsWhenVisible(container, reviews) {
+    const section = container.closest('#reviews-section');
+    const initialize = () => {
+      initializeReviews(container, reviews).catch((error) => {
+        console.error('Помилка ініціалізації слайдера відгуків:', error);
+      });
+    };
+
+    if (!section || !('IntersectionObserver' in window)) {
+      initialize();
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      initialize();
+    }, { rootMargin: '200px' });
+    observer.observe(section);
   }
 
   async function loadHotelData() {
@@ -295,7 +359,8 @@
         renderRooms(roomsContainer, data.rooms);
       }
       if (reviewsContainer) {
-        await initializeReviews(reviewsContainer, data.reviews);
+        renderReviews(reviewsContainer, data.reviews);
+        initializeReviewsWhenVisible(reviewsContainer, data.reviews);
       }
     } catch (error) {
       console.error('Не вдалося завантажити дані готелю:', error);
@@ -309,6 +374,7 @@
   }
 
   loadHotelData();
+  enableOnDemandFancybox();
 
   if (window.Fancybox) {
     window.Fancybox.bind("[data-fancybox]", {});
