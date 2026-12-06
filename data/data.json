@@ -8,7 +8,7 @@
       "pricePerNight": 3200,
       "maxGuests": 2,
       "area": 22,
-      "image": "assets/img/room-standard.jpg",
+      "image": "assets/img/room-standard.webp",
       "description": "Світлий номер для спокійного відпочинку удвох із затишною зоною відпочинку та видом на карпатський ліс.",
       "amenities": ["Двоспальне ліжко", "Власна ванна кімната", "Wi-Fi", "Чайник", "Сніданок від шефа включено"]
     },
@@ -20,7 +20,7 @@
       "pricePerNight": 5900,
       "maxGuests": 4,
       "area": 42,
-      "image": "assets/img/room-lux.jpg",
+      "image": "assets/img/room-lux.webp",
       "description": "Просторий номер із панорамними вікнами, каміном, окремою вітальнею та краєвидом на гірські схили Славського.",
       "amenities": ["Двоспальне ліжко", "Розкладний диван", "Камін", "Вітальня", "Власна ванна кімната", "Wi-Fi", "Сніданок від шефа включено"]
     },
@@ -32,7 +32,7 @@
       "pricePerNight": 4100,
       "maxGuests": 4,
       "area": 28,
-      "image": "assets/img/room-family.jpg",
+      "image": "assets/img/room-family.webp",
       "description": "Окремий дерев'яний котедж для родинного відпочинку з додатковими спальними місцями й затишною терасою.",
       "amenities": ["Двоспальне ліжко", "Диван-ліжко", "Тераса", "Власна ванна кімната", "Wi-Fi", "Сніданок від шефа включено"]
     },
@@ -44,7 +44,7 @@
       "pricePerNight": 6800,
       "maxGuests": 3,
       "area": 48,
-      "image": "assets/img/room-aframe.jpg",
+      "image": "assets/img/room-aframe.webp",
       "description": "Окремий A-frame серед смерек із дерев'яним інтер'єром, терасою та краєвидом на Карпати.",
       "amenities": ["Двоспальне ліжко", "Диван-ліжко", "Тераса", "Власна ванна кімната", "Wi-Fi", "Кавоварка", "Сніданок від шефа включено"]
     }
@@ -55,7 +55,7 @@
       "name": "Комплексне харчування (сніданок, обід та вечеря)",
       "price": 950,
       "priceType": "per_guest_night",
-      "image": "assets/img/service-food.jpg",
+      "image": "assets/img/service-food.webp",
       "description": "Повноцінне триразове карпатське меню з фермерських продуктів: ранковий шведський стіл, домашній обід та вечеря в ресторані комплексу.",
       "scheduleInfo": "Сніданок 08:30–11:00 (у базовому тарифі), обід 13:30–15:30, вечеря 18:30–21:00"
     },
@@ -64,7 +64,7 @@
       "name": "Карпатський чан на дровах",
       "price": 3500,
       "priceType": "per_stay",
-      "image": "assets/img/service-chan.jpg",
+      "image": "assets/img/service-chan.webp",
       "description": "Приватний сеанс у чані просто неба з підігрівом на дровах і краєвидом на гори.",
       "scheduleInfo": "Сеанс 2 год (14:00–22:00), точний час обираєте при дзвінку"
     },
@@ -73,7 +73,7 @@
       "name": "Індивідуальний трансфер зі станції Славське",
       "price": 600,
       "priceType": "per_stay",
-      "image": "assets/img/service-transfer.jpg",
+      "image": "assets/img/service-transfer.webp",
       "description": "Зустрінемо вас на залізничній станції Славське та довеземо до готелю.",
       "scheduleInfo": "Подача авто до потяга за номером рейсу"
     },
@@ -82,7 +82,7 @@
       "name": "Піша екскурсія з гідом на гору Тростян",
       "price": 900,
       "priceType": "per_guest",
-      "image": "assets/img/service-hiking.jpg",
+      "image": "assets/img/service-hiking.webp",
       "description": "Маршрут на гору Тростян у супроводі місцевого гіда з зупинками для відпочинку та фото.",
       "scheduleInfo": "Старт о 09:30 від рецепції, тривалість ~4 год"
     },
@@ -91,7 +91,7 @@
       "name": "Оренда квадроциклів у горах",
       "price": 1200,
       "priceType": "per_stay",
-      "image": "assets/img/service-quads.jpg",
+      "image": "assets/img/service-quads.webp",
       "description": "Годинна поїздка карпатськими маршрутами з інструктажем і необхідним спорядженням.",
       "scheduleInfo": "Виїзд о 11:00 або 15:00 з інструктором"
     },
@@ -100,7 +100,7 @@
       "name": "Романтична вечеря при свічках",
       "price": 1400,
       "priceType": "per_stay",
-      "image": "assets/img/service-dinner.jpg",
+      "image": "assets/img/service-dinner.webp",
       "description": "Особливий вечір із добіркою страв від шефа в затишній атмосфері.",
       "scheduleInfo": "Сервірування на терасі о 19:30 або 20:30"
     }
