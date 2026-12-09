@@ -120,7 +120,7 @@
 
     const requestedRoom = new URLSearchParams(window.location.search).get('room');
     const matchingRoom = rooms.find((room) => room.id === requestedRoom);
-    roomSelect.value = matchingRoom ? matchingRoom.id : (rooms[0] ? rooms[0].id : '');
+    roomSelect.value = matchingRoom ? matchingRoom.id : '';
     if (requestedRoom) {
       document.querySelector('#calculator-section').scrollIntoView({ behavior: 'auto' });
     }
@@ -199,6 +199,20 @@
     const adults = getIntegerValue(adultsInput, 0);
     const children = getIntegerValue(childrenInput, 0);
     const checkInDate = checkInInput.value;
+
+    if (!room) {
+      [
+        '#accommodation-total',
+        '#guest-total',
+        '#services-total',
+        '#discount-total',
+        '#final-total',
+        '#booking-deposit-total',
+        '#booking-balance-total'
+      ].forEach((id) => setAmount(id, 0));
+      discountRow.classList.add('hidden');
+      discountRow.classList.remove('flex');
+    }
 
     if (!room || nights < 1 || nights > 30 || adults < 1 || adults > 4 || children < 0 || children > 3 || !checkInDate) {
       currentQuote = null;
